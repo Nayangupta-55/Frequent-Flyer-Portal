@@ -1,0 +1,78 @@
+:root {
+  --ink: #111111;
+  --ink-2: #404040;
+  --muted: #595959;
+  --line: #d4d4d4;
+  --wash: #f5f5f5;
+  --paper: #ffffff;
+  --danger: #b00020;
+  --s1: 16px;
+  --s2: 32px;
+  --s3: 48px;
+  --r: 8px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--wash);
+  line-height: 1.5;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--s1); }
+.top { background: var(--ink); color: var(--paper); padding: var(--s2) 0; }
+.top h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+.top p { margin: 0; color: #d4d4d4; }
+main { padding-top: var(--s2); padding-bottom: var(--s3); }
+h2 { font-size: 1.125rem; margin: 0 0 var(--s1); }
+.skip { position: absolute; left: var(--s1); top: -64px; background: var(--paper); padding: var(--s1); z-index: 5; }
+.skip:focus { top: var(--s1); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s1); margin-bottom: var(--s2); }
+.stats div { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s1); display: flex; flex-direction: column; color: var(--muted); }
+.num { font-size: 1.75rem; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+.grid { display: grid; grid-template-columns: 1fr 340px; gap: var(--s2); align-items: start; }
+.toolbar { display: flex; gap: var(--s1); margin-bottom: var(--s1); }
+.grow { flex: 1; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--s1); }
+.toolbar .field { margin-bottom: 0; }
+label { font-size: 0.875rem; font-weight: 600; color: var(--ink-2); }
+input, select {
+  font: inherit; padding: 12px; border: 1px solid #737373; border-radius: var(--r);
+  background: var(--paper); color: var(--ink); min-height: 44px;
+}
+input[aria-invalid='true'] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+.error { margin: 0; color: var(--danger); font-size: 0.875rem; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); }
+.pad { padding: var(--s1) var(--s1) 0; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: var(--s1); text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+thead th { font-size: 0.875rem; color: var(--muted); background: var(--wash); }
+tbody tr:last-child > * { border-bottom: 0; }
+.r { text-align: right; font-variant-numeric: tabular-nums; }
+.who { display: block; font-weight: 600; }
+.mail { display: block; font-weight: 400; color: var(--muted); font-size: 0.875rem; }
+.tag { border: 1px solid var(--ink); border-radius: 999px; padding: 2px 12px; font-size: 0.875rem; }
+.actions { white-space: nowrap; text-align: right; }
+.btn {
+  font: inherit; font-weight: 600; padding: 10px var(--s1); min-height: 44px; border-radius: var(--r);
+  border: 1px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer;
+}
+.btn:hover:not(:disabled) { background: var(--wash); }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.primary:hover:not(:disabled) { background: var(--ink-2); }
+.btn.ghost { border-color: transparent; text-decoration: underline; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.row { display: flex; gap: var(--s1); padding-bottom: var(--s1); }
+.state { padding: var(--s2) var(--s1); text-align: center; color: var(--ink-2); display: flex; flex-direction: column; align-items: center; gap: var(--s1); margin: 0; }
+.spinner { width: 24px; height: 24px; border: 3px solid var(--line); border-top-color: var(--ink); border-radius: 50%; animation: spin 0.8s linear infinite; display: inline-block; margin-right: 8px; }
+.status { color: var(--ink-2); font-size: 0.875rem; min-height: 1.5em; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; }
+  .toolbar { flex-direction: column; }
+  .stats { grid-template-columns: 1fr; }
+}
